@@ -1,64 +1,134 @@
-import Image from "next/image";
+"use client";
+
+import React, { useState, useEffect } from "react";
+
+const responseData = {
+  page: 1,
+  results: [
+    {
+      userId: 1,
+      id: 1,
+      title: "Worlds Colliding",
+      body: "Project Sekai's 3rd World Link features Ichika, Haruka, Emu, and Kanade work together as it seems their SEKAI's have connected.",
+      image: "/haruka.png",
+    },
+    {
+      userId: 1,
+      id: 2,
+      title: "The Best Deck Continues",
+      body: "With the Prague Regionals concluding, one deck stands above the rest even against the so-called 'Counter', the unstoppable Dragapult ex.",
+      image: "/pult.jpg",
+    },
+    {
+      userId: 1,
+      id: 3,
+      title: "Local Chef Stirs Up",
+      body: "The newest character in Guilty Gear Strive's 5th season, Jam Kuradoberi, has the community excited for a fan favourite back in the select screen.",
+      image: "/jam.jpg",
+    },
+  ],
+};
 
 export default function Home() {
+  const [count, setCount] = useState(0);
+  const [homeClicked, setHomeClicked] = useState(false);
+
+  useEffect(() => {
+    if (count !== 0 && count % 10 === 0) {
+      alert(`Nilai saat ini adalah ${count}, habis dibagi oleh 10!`);
+    }
+  }, [count]);
+
+  useEffect(() => {
+    if (homeClicked) {
+      alert("This is Home bruh");
+      setHomeClicked(false);
+    }
+  }, [homeClicked]);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="min-h-screen bg-gray-50 pb-10 text-black">
+      <nav className="flex justify-between items-center bg-gray-900 text-white px-8 py-4 shadow-lg sticky top-0 z-50">
+        <h1 className="text-xl font-bold tracking-wider">Malik Counter</h1>
+        <ul className="flex space-x-6 font-medium">
+          <li 
+            onClick={() => setHomeClicked(true)} 
+            className="hover:text-blue-400 cursor-pointer transition"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+            Home
+          </li>
+          <li>
+            <a 
+              href="https://www.instagram.com/malikprasetyo_/" 
+              target="_blank" 
+              className="hover:text-blue-400 cursor-pointer transition"
+            >
+              Profile
+            </a>
+          </li>
+          <li>
+            <a 
+              href="https://www.instagram.com/malikprasetyo_/" 
+              target="_blank" 
+              className="hover:text-blue-400 cursor-pointer transition"
+            >
+              Contact
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <main className="max-w-6xl mx-auto mt-10 px-4 space-y-12">
+        <section className="bg-white p-8 rounded-xl shadow-md border text-center max-w-sm mx-auto">
+          <h2 className="text-2xl font-extrabold mb-6">Counter Demo</h2>
+          <div className="text-5xl font-bold mb-8 text-gray-800">{count}</div>
+          <div className="flex justify-center space-x-4">
+            <button
+              onClick={() => setCount(count - 1)}
+              className="bg-blue-300 hover:bg-blue-400 text-blue-900 font-bold w-12 h-12 rounded-lg flex items-center justify-center text-xl transition"
+            >
+              -
+            </button>
+            <button
+              onClick={() => setCount(0)}
+              className="bg-blue-300 hover:bg-blue-400 text-blue-900 font-bold px-6 h-12 rounded-lg transition"
+            >
+              Reset
+            </button>
+            <button
+              onClick={() => setCount(count + 1)}
+              className="bg-blue-300 hover:bg-blue-400 text-blue-900 font-bold w-12 h-12 rounded-lg flex items-center justify-center text-xl transition"
+            >
+              +
+            </button>
+          </div>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-bold mb-6 text-gray-800 border-b pb-2">Daftar Artikel</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {responseData.results.map((item) => (
+              <div
+                key={item.id}
+                className="bg-white rounded-xl shadow-sm border hover:shadow-lg transition overflow-hidden flex flex-col"
+              >
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="w-full h-48 object-cover"
+                />
+                <div className="p-5 flex-grow flex flex-col">
+                  <h3 className="text-lg font-bold text-gray-900 mb-2 capitalize line-clamp-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-gray-600 text-sm flex-grow line-clamp-4">
+                    {item.body}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
       </main>
     </div>
   );
